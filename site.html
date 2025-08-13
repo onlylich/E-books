@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Vendas</title>
+    <style>
+        :root {
+            --cor-primaria: #555555;
+            --cor-secundaria: #777777;
+            --cor-destaque: #646464;
+            --cor-fundo: #777777;
+            --cor-texto: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--cor-primaria);
+            text-align: center;
+            padding: 2rem 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--cor-destaque);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            margin-top: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #505e5b;
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sobre {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .sobre img {
+            max-width: 100%;
+            border-radius: 15px;
+            animation: fadeIn 1s ease;
+        }
+
+        .sobre-texto {
+            flex: 1;
+        }
+
+        .beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .beneficio {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .beneficio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background: var(--cor-primaria);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        /* Botão fixo */
+        .botao-fixo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--cor-destaque);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .botao-fixo:hover {
+            background: #e76f51;
+            transform: scale(1.05);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes fadeInDown {
+            from {opacity: 0; transform: translateY(-30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .sobre {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Transforme sua Vida com Nossos Produtos</h1>
+        <p>Leia e aprenda cada material dado</p>
+        <a href="#comprar" class="cta-btn">Quero Começar Agora</a>
+    </header>
+
+    <section class="sobre">
+        <div class="sobre-texto">
+            <h2>O que você vai aprender</h2>
+            <p>Com nosso método, você terá acesso a um passo a passo prático para começar a mudar sua vida hoje mesmo. Não importa seu nível de experiência, nosso conteúdo é feito para todos.</p>
+        <img src="d:\Usuário\Italo\Downloads\Imagem do WhatsApp de 2025-08-12 à(s) 23.58.32_3a875c4e.jpg" alt="Imagem do produto">
+    </section>
+
+    <section>
+        <h2 style="text-align:center; margin-bottom:2rem;">Benefícios</h2>
+        <div class="beneficios">
+            <div class="beneficio">
+                <h3>🚀 Resultados Rápidos</h3>
+                <p>Comece a aplicar as estratégias e veja resultados em poucos dias.</p>
+            </div>
+            <div class="beneficio">
+                <h3>💼 Passo a Passo Simples</h3>
+                <p>Tudo explicado de forma clara, sem termos complicados.</p>
+            </div>
+            <div class="beneficio">
+                <h3>📱 100% Online</h3>
+                <p>Acesse de qualquer lugar e aprenda no seu ritmo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="comprar" style="text-align:center;">
+        <h2>Garanta o seu agora</h2>
+        <p>Não perca tempo! Comece hoje a sua transformação.</p>
+        <a href="#comprar" class="cta-btn">Comprar Agora</a>
+    </section>
+
+    <footer>
+        &copy; 2025 - Todos os direitos reservados | E-booksTF
+    </footer>
+
+    <a href="#comprar" class="botao-fixo">Comprar Agora</a>
+
+    <script>
+        // Animação ao rolar a página
+        const sections = document.querySelectorAll("section");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(sec => observer.observe(sec));
+    </script>
+</body>
+</html>
